@@ -17,6 +17,22 @@ GET {{server}}/services/builtin/ingest
 Authorization: Bearer {{$auth.token("keycloak")}}
 Accept: application/json
 
+### Upsert public Brandenburg parcel service definition (requires SuperAdmin)
+POST {{server}}/services
+Authorization: Bearer {{$auth.token("keycloak")}}
+Content-Type: application/json
+Accept: text/plain
+
+< ./bb.json
+
+### Upsert public Mecklenburg-Vorpommern parcel service definition (requires SuperAdmin)
+POST {{server}}/services
+Authorization: Bearer {{$auth.token("keycloak")}}
+Content-Type: application/json
+Accept: text/plain
+
+< ./meckpom.json
+
 ### Ingest all Baked in Services
 GET {{server}}/user
 Authorization: Bearer {{$auth.token("keycloak")}}
