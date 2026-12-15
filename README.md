@@ -18,10 +18,8 @@ include:
 - **Service Registry:** A centralized database (PostgreSQL) storing service definitions, locators, and metadata.
 - **Dynamic Discovery:** Smart endpoints that filter available services based on user authentication, roles (`admin`,
   `superadmin`), and assigned scopes.
-- **Catalyst Integration:** A specialized interface designed for LLM agents. It supports:
-    - **Aggregation:** Sending requests to multiple service locators simultaneously.
-    - **MCP Server:** Native support for the Model Context Protocol (MCP), allowing AI agents to interact with the
-      service registry directly.
+- **Catalyst Integration:** A server-side Aviator execution gateway that invokes matching registered
+  providers and aggregates their normalized results. MCP support is not implemented.
 - **Self-Documenting API:** Automatically generates discovery responses that tell clients exactly what endpoints and
   operations are available.
 
@@ -57,7 +55,7 @@ The server uses environment variables for configuration. You can set these in yo
 
 **Advanced Variables:**
 
-- `CATALYST_ENABLED`: Toggle the LLM/MCP interface (default: `true`).
+- `CATALYST_ENABLED`: Toggle the Catalyst HTTP gateway (default: `true`).
 - `CORS_ALL`: Set to `true` for development if you encounter CORS issues.
 - `AUTORELEASEVERSION`: Toggle auto-versioning in discovery responses.
 
@@ -79,7 +77,7 @@ The server will be available at `http://localhost:8080`.
 
 - **`GET /services`**: Retrieve all registered services (requires Admin/SuperAdmin).
 - **`GET /services/builtin`**: List of hardcoded system services.
-- **`GET /catalyst/mcp`**: The MCP (Model Context Protocol) entry point for LLM agents.
+- **`POST /catalyst/{selector}`**: Execute the caller-visible actions matching an encoded service locator.
 - **`GET /health`**: System health and database connectivity check.
 
 ---
